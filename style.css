@@ -1,0 +1,31 @@
+#app { font-family: sans-serif; text-align: center; padding: 20px; }
+.image-container { 
+    position: relative; 
+    display: inline-block; 
+    margin: 20px auto;
+    border: 2px solid #ccc;
+}
+.main-room-img { display: block; max-width: 100%; height: auto; }
+
+/* 정답 구역: 개발 중에는 border를 켜두고 위치를 잡으세요 */
+.target-area {
+    position: absolute;
+    border: 2px dashed rgba(255, 0, 0, 0.5); 
+    background: rgba(255, 0, 0, 0.1);
+    cursor: pointer;
+}
+
+/* 모달 스타일 */
+.modal-overlay {
+    position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(0,0,0,0.75); display: flex; justify-content: center; align-items: center;
+    z-index: 1000;
+}
+.modal-content {
+    background: white; padding: 30px; border-radius: 12px; width: 300px;
+}
+.btn-option {
+    display: block; width: 100%; margin: 10px 0; padding: 10px;
+    cursor: pointer; background: #eee; border: none; border-radius: 5px;
+}
+.btn-option:hover { background: #ddd; }

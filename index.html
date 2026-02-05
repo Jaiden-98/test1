@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <title>교육용 시뮬레이터</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+</head>
+<body>
+    <div id="app">
+        <div v-if="step === 'main'" class="center-content">
+            <h1>시뮬레이터 선택</h1>
+            <button @click="startRoom(1)" class="btn-main">Room 1 시작</button>
+        </div>
+
+        <div v-if="step === 'room'" class="room-screen">
+            <div class="status-bar">
+                <h2>{{ isFinished ? '🎉 모든 오류 해결!' : '오류 5개를 찾으세요' }}</h2>
+                <div class="counter">발견한 오류: {{ foundCount }} / 5</div>
+            </div>
+
+            <div class="image-container">
+                <img :src="isFinished ? './images/room1r.png' : './images/room1e.png'" 
+                     @click="handleImageClick" 
+                     class="main-room-img">
+                
+                <template v-for="t in targets" :key="t.id">
+                    <div v-if="!t.found"
+                         class="target-area"
+                         :style="{ left: t.x + '%', top: t.y + '%', width: t.w + '%', height: t.h + '%' }"
+                         @click="openQuiz(t)">
+                    </div>
+                </template>
+            </div>
+            
+            <button v-if="isFinished" @click="step = 'main'" class="btn-reset">처음으로</button>
+        </div>
+
+        <div v-if="activeQuiz" class="modal-overlay">
+            <div class="modal-content">
+                <h3>🔍 문제 발견</h3>
+                <p class="quiz-text">{{ activeQuiz.question }}</p>
+                <div class="options">
+                    <button v-for="(opt, idx) in activeQuiz.options" 
+                            :key="idx"
+                            @click="submitAnswer(idx)"
+                            class="btn-option">
+                        {{ opt }}
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="app.js"></script>
+</body>
+</html>
